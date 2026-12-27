@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glab 键盘配置中心</title>
+  <meta name="theme-color" content="#1b4fd6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Glab 配置中心">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="favicon.svg" alt="" width="28" height="28">
+      <div>
+        <h1 id="keyboardTitle">Glab 键盘配置中心</h1>
+        <p id="keyboardSub" class="sub">连接键盘 · 开始配置键位与功能</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div id="kbPicker" class="kb-picker cselect">
+        <button type="button" id="kbSelectTrigger" class="cselect-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="kbSelectMenu" title="选择或切换已连接的键盘" data-i18n-title="tips.kbPicker">
+          <svg class="icon-svg kb-picker-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M17 10h.01M7 14h10"/></svg>
+          <span id="statusDot" class="dot" aria-hidden="true"></span>
+          <span id="kbSelectLabel" class="cselect-label">选择键盘…</span>
+          <svg class="cselect-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div id="kbSelectMenu" class="cselect-menu kb-menu hidden" role="listbox" aria-label="已授权键盘"></div>
+        <select id="keyboardSelect" class="sr-only" tabindex="-1" aria-hidden="true" disabled>
+          <option value="">无已授权键盘</option>
+        </select>
+        <span id="statusText" class="sr-only">未连接</span>
+      </div>
+      <button id="btnConnect" class="primary">连接键盘</button>
+      <span class="top-sep" aria-hidden="true"></span>
+      <span class="icon-wrap" data-tip="导出完整配置备份" data-i18n-tip="tips.exportAll">
+        <button id="btnExportAll" class="icon-btn" type="button" disabled aria-label="导出完整配置备份">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        </button>
+      </span>
+      <span class="icon-wrap" data-tip="导入备份并恢复配置" data-i18n-tip="tips.importAll">
+        <button id="btnImportAll" class="icon-btn" type="button" disabled aria-label="导入备份并恢复配置">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        </button>
+      </span>
+      <span class="icon-wrap" data-tip="刷新已连接的键盘信息" data-i18n-tip="tips.refresh">
+        <button id="btnRefresh" class="icon-btn" type="button" disabled aria-label="刷新已连接的键盘信息">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        </button>
+      </span>
+      <div class="lang-picker cselect" id="langPicker">
+        <button type="button" id="langSelectTrigger" class="cselect-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="langSelectMenu" title="切换界面语言" aria-label="切换界面语言" data-tip="切换界面语言" data-i18n-tip="tips.langPicker">
+          <svg class="icon-svg lang-picker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9S14.5 18.5 12 21M12 3C9.5 5.5 8.2 8.6 8.2 12S9.5 18.5 12 21"/></svg>
+        </button>
+        <div id="langSelectMenu" class="cselect-menu lang-menu hidden" role="listbox" aria-label="界面语言"></div>
+        <select id="langSelect" class="sr-only" tabindex="-1" aria-hidden="true">
+          <option value="zh-CN">简体中文</option>
+          <option value="en-US">English</option>
+        </select>
+      </div>
+      <div class="theme-picker cselect" id="themePicker">
+        <button type="button" id="themeSelectTrigger" class="cselect-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="themeSelectMenu" title="切换界面配色主题" aria-label="切换界面配色主题" data-tip="切换界面配色主题" data-i18n-tip="tips.themePicker">
+          <svg class="icon-svg theme-picker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-2-1.6-3-3.2-3H16a2 2 0 0 1-1.6-3.2C15.4 4.2 13.9 3 12 3z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="16" cy="10" r="1"/></svg>
+        </button>
+        <div id="themeSelectMenu" class="cselect-menu theme-menu hidden" role="listbox" aria-label="配色主题"></div>
+        <select id="themeSelect" class="sr-only" tabindex="-1" aria-hidden="true">
+          <option value="light">净白简约</option>
+          <option value="gmk">撞色键帽</option>
+          <option value="rgb">RGB 灯效</option>
+          <option value="cyber">赛博终端</option>
+          <option value="jade">白玉描金</option>
+        </select>
+      </div>
+      <button id="toastHistory" class="icon-btn" type="button" aria-label="查看历史提示" data-tip="查看历史提示" data-i18n-tip="tips.toastHistory">
+        <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 10a5.8 5.8 0 0 1 11.6 0c0 4 1.1 5.3 1.9 6.3.3.4 0 1-.5 1H4.8c-.5 0-.8-.6-.5-1 .8-1 1.9-2.3 1.9-6.3z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>
+        <span class="unread-dot" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span id="toastIcon" class="toast-icon" aria-hidden="true"></span>
+    <span id="toastText" class="toast-text"></span>
+    <button id="toastClose" class="toast-close" type="button" title="关闭提示" aria-label="关闭提示" data-i18n-title="tips.toastClose">×</button>
+  </div>
+
+  <div id="globalLoading" class="global-loading hidden" role="alertdialog" aria-busy="true" aria-live="polite">
+    <div class="global-loading-box">
+      <div class="spinner"></div>
+      <div id="globalLoadingTitle" class="global-loading-title">正在处理…</div>
+      <div id="globalLoadingDetail" class="global-loading-detail">请勿重复点击或关闭页面</div>
+      <div class="keymap-loading-bar"><div id="globalLoadingFill" class="keymap-loading-fill indeterminate"></div></div>
+    </div>
+  </div>
+
+  <div id="flashLockBanner" class="flash-lock-banner hidden" role="status" aria-live="polite">
+    <span class="flash-lock-pulse" aria-hidden="true"></span>
+    <strong>正在烧录固件</strong>
+    <span id="flashLockBannerText">请勿关闭浏览器、刷新页面或拔插 USB 线</span>
+  </div>
+
+  <div id="confirmDialog" class="confirm-dialog hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmDetail">
+    <div class="confirm-box">
+      <div class="confirm-icon" aria-hidden="true">!</div>
+      <div class="confirm-body">
+        <div id="confirmTitle" class="confirm-title">确认操作</div>
+        <div id="confirmDetail" class="confirm-detail"></div>
+      </div>
+      <div id="confirmExtra" class="confirm-extra"></div>
+      <div class="confirm-actions">
+        <button id="confirmCancel" class="ghost" type="button">取消</button>
+        <button id="confirmOk" class="confirm-ok" type="button">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 键位页智能浮层：右键矩阵按键呼出，应用后自动隐藏（可钉住）；仅含动作类型区域，按键布局选项在顶栏 -->
+  <div id="keyActionFloat" class="key-action-float hidden" role="dialog" aria-label="按键动作设置">
+    <div class="kaf-head">
+      <span class="kaf-title">动作设置</span>
+      <div class="kaf-actions">
+        <button id="btnKeyFloatRestore" class="ghost kaf-restore" type="button" title="恢复这个键原来的键值">恢复本键</button>
+        <button id="btnKeyFloatPin" class="ghost kaf-pin" type="button" title="钉住浮层：连续设置多个复杂动作时不自动隐藏" aria-pressed="false">钉住</button>
+        <button id="btnKeyFloatClose" class="ghost kaf-close" type="button" title="关闭（Esc）">×</button>
+      </div>
+    </div>
+    <div class="kaf-body">
+      <div id="keyActionEditor" class="editor hidden"></div>
+    </div>
+  </div>
+
+  <!-- 组合键输出动作浮层：右键输出动作按钮呼出，与键位页动作浮层一致 -->
+  <div id="comboActionFloat" class="key-action-float hidden" role="dialog" aria-label="组合键输出动作设置">
+    <div class="kaf-head">
+      <span class="kaf-title">输出动作</span>
+      <div class="kaf-actions">
+        <button id="btnComboFloatClose" class="ghost kaf-close" type="button" title="关闭（Esc）">×</button>
+      </div>
+    </div>
+    <div class="kaf-body">
+      <div id="comboActionEditor" class="editor hidden"></div>
+    </div>
+  </div>
+
+  <div id="toastHistoryPanel" class="toast-history-panel hidden">
+    <div class="toast-history-head">
+      <span>历史提示</span>
+      <button id="toastClearHistory" class="ghost toast-history-clear" type="button">清空</button>
+    </div>
+    <div id="toastHistoryList" class="toast-history-list"></div>
+  </div>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="主导航">
+      <button id="btnSidebarToggle" class="nav-collapse" type="button" title="收起侧边栏" aria-label="收起侧边栏" aria-expanded="true">
+        <svg class="nav-collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-6 6 6 6"/><path d="M18 6l-6 6 6 6"/></svg>
+      </button>
+      <button class="nav active" data-tab="device" title="设备信息">
+        <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+        <span class="nav-label">设备信息</span>
+      </button>
+      <button class="nav" data-tab="keymap" data-keyboard-only title="键位配置">
+        <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7 14h10"/></svg>
+        <span class="nav-label">键位配置</span>
+      </button>
+      <button class="nav" data-tab="combos" data-keyboard-only title="组合键">
+        <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="8" height="7" rx="1.5"/><rect x="13.5" y="12" width="8" height="7" rx="1.5"/><path d="M10.5 8.5h3a2 2 0 0 1 2 2v1.5"/></svg>
+        <span class="nav-label">组合键</span>
+      </button>
+      <button class="nav" data-tab="macros" data-keyboard-only title="宏录制">
+        <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><path d="M12 3a9 9 0 0 1 9 9M3 12a9 9 0 0 1 9-9"/></svg>
+        <span class="nav-label">宏录制</span>
+      </button>
+      <button class="nav" data-tab="settings" data-keyboard-only title="系统设置">
+        <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></svg>
+        <span class="nav-label">系统设置</span>
+      </button>
+      <button class="nav" data-tab="control" data-keyboard-only title="键盘控制">
+        <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+        <span class="nav-label">键盘控制</span>
+      </button>
+      <button class="nav" data-tab="receiver" data-receiver-only title="接收器">
+        <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></svg>
+        <span class="nav-label">接收器</span>
+      </button>
+      <button class="nav" data-tab="flash" title="烧录固件">
+        <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5.5 13h5L10 22l8.5-11h-5L13 2z"/><path d="M3 8h2M3 16h2M19 8h2M19 16h2"/></svg>
+        <span class="nav-label">烧录固件</span>
+      </button>
+      <button class="nav" data-tab="keytest" data-keyboard-only title="键盘测试">
+        <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="10" rx="2"/><path d="M6 8h.01M9.5 8h.01M13 8h.01M16.5 8h.01M7 11h10"/><path d="M3 19h4l2-3 2.5 5 2.5-4 2 2h5"/></svg>
+        <span class="nav-label">键盘测试</span>
+      </button>
+      <button class="nav" data-tab="help" title="使用说明">
+        <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        <span class="nav-label">使用说明</span>
+      </button>
+      <div class="nav-foot">
+        <p>需使用支持 WebHID 的浏览器（Chrome / Edge）。</p>
+        <!-- WebHID 版本 1.1.8.5 · 最后修改 2027-01-02；每次改动末位 +1，大改第 3 段 +1 且末位归 0 -->
+        <div class="nav-copyright">
+          <div class="nav-copyright-line"><span class="nav-copyright-brand" tabindex="0" data-tip="WebHID 版本 1.1.8.5 · 最后修改 2027-01-02">键圈欢乐多</span> - 蜀ICP备19008711号</div>
+          <div class="nav-copyright-line">© 2025-2029 Glab.online</div>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section id="tab-device" class="tab active">
+        <div class="card">
+          <div class="card-head">
+            <h2>设备信息</h2>
+            <span class="guide-tip">
+              <button id="btnDeviceGuide" class="icon-btn guide-btn" type="button" aria-label="设备信息使用说明" aria-describedby="deviceGuide"><span aria-hidden="true">?</span></button>
+              <div id="deviceGuide" class="macro-guide guide-pop" data-guide="device" role="tooltip"></div>
+            </span>
+          </div>
+          <div id="deviceInfo" class="kv-grid">连接键盘后显示设备信息。</div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>功能表</h2>
+            <span class="guide-tip">
+              <button id="btnDeviceFeaturesGuide" class="icon-btn guide-btn" type="button" aria-label="功能表使用说明" aria-describedby="deviceFeaturesGuide"><span aria-hidden="true">?</span></button>
+              <div id="deviceFeaturesGuide" class="macro-guide guide-pop" data-guide="deviceFeatures" role="tooltip"></div>
+            </span>
+          </div>
+          <div id="featureList" class="chips"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>运行状态</h2>
+            <div class="row">
+              <button id="btnRuntime" class="ghost" disabled>读取电量 / 层 / 模式</button>
+              <span class="guide-tip">
+                <button id="btnDeviceRuntimeGuide" class="icon-btn guide-btn" type="button" aria-label="运行状态使用说明" aria-describedby="deviceRuntimeGuide"><span aria-hidden="true">?</span></button>
+                <div id="deviceRuntimeGuide" class="macro-guide guide-pop" data-guide="deviceRuntime" role="tooltip"></div>
+              </span>
+            </div>
+          </div>
+          <div id="runtimeInfo" class="kv-grid"></div>
+        </div>
+      </section>
+
+      <section id="tab-keymap" class="tab">
+        <div class="card keymap-workbench">
+          <div class="card-head km-head">
+            <h2>键位配置</h2>
+            <div class="row">
+              <span id="unsavedKeymap" class="unsaved hidden">● 有未保存改动</span>
+              <button id="btnLoadKeymap" class="ghost" type="button" disabled>从键盘读取</button>
+              <button id="btnSaveKeymap" class="primary" type="button" disabled>写入并保存</button>
+              <button id="btnExportKeymap" class="ghost" type="button" disabled>导出</button>
+              <button id="btnImportKeymap" class="ghost" type="button" disabled>导入</button>
+              <span class="guide-tip">
+                <button id="btnKeyGuide" class="icon-btn guide-btn" type="button" aria-label="键位配置使用说明" aria-describedby="keyGuide"><span aria-hidden="true">?</span></button>
+                <div id="keyGuide" class="macro-guide guide-pop" data-guide="keymap" role="tooltip"></div>
+              </span>
+            </div>
+          </div>
+          <div class="km-edit-bar">
+            <div class="km-g">
+              <button id="btnKeyCopy" class="ghost" type="button" title="复制当前层全部键位">复制</button>
+              <button id="btnKeyPaste" class="ghost" type="button" title="将已复制的层粘贴到当前层">粘贴</button>
+              <button id="btnKeyClear" class="ghost" type="button" title="清空当前层按键，沿用下层键位">清空</button>
+              <button id="btnRestoreKey" class="ghost" type="button" title="恢复当前选中键或最近修改的键" disabled>恢复本键</button>
+              <button id="btnRestoreLayer" class="ghost" type="button" title="恢复当前层原来的键位" disabled>恢复本层</button>
+              <button id="btnFactoryResetKeymap" class="danger" type="button" title="将全部 8 层恢复为固件默认键位并立即保存（覆盖所有自定义按键）" disabled>恢复出厂键位</button>
+              <button id="btnKeyAutoMove" class="ghost" type="button" aria-pressed="true" title="设置按键后自动移动到下一个按键">自动后移</button>
+              <label class="flash-switch" title="开启后改键立即在键盘生效，停手 3 秒后自动保存；也可随时点「写入并保存」立即保存">
+                <input type="checkbox" id="liveWriteToggle">
+                <span class="flash-switch-track"><span class="flash-switch-thumb"></span></span>
+                <span>实时写入</span>
+              </label>
+            </div>
+            <div id="layoutConds" class="km-conds hidden"></div>
+          </div>
+          <!-- 层切换用矩阵下方的 1~8 层号按钮直选；保留原 select 供现有切层与读取逻辑复用 -->
+          <select id="layerSelect" class="sr-only" tabindex="-1" aria-hidden="true"></select>
+
+          <div class="km-status-bar" role="status" aria-live="polite">
+            <span id="keymapInlineTip" class="km-status-main">就绪</span>
+            <span id="keymapHint" class="km-status-sub">进入本页后会自动读取键位，也可随时点「从键盘读取」刷新</span>
+          </div>
+
+          <div class="km-main-grid">
+            <div class="km-left-col">
+              <div class="keyboard-wrap">
+                <div class="kb-block-cap"><b>当前层键位</b><span>点击键帽修改，未保存改动显示橙色圆点</span></div>
+                <div id="keyboardGrid" class="keyboard"></div>
+                <div id="keymapLoading" class="keymap-loading hidden" role="status" aria-live="polite">
+                  <div class="keymap-loading-box">
+                    <div class="spinner"></div>
+                    <div id="keymapLoadingText" class="keymap-loading-text">正在读取键位…</div>
+                    <div class="keymap-loading-bar"><div id="keymapLoadingFill" class="keymap-loading-fill"></div></div>
+                    <div id="keymapLoadingDetail" class="keymap-loading-detail"></div>
+                    <div id="keymapLoadingNote" class="keymap-loading-note hidden">同步期间键位编辑已锁定，请稍候</div>
+                  </div>
+                </div>
+              </div>
+              <div class="km-layer-bar">
+                <div id="layerBtns" class="km-layer-btns" role="group" aria-label="切换编辑层"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="km-std-block">
+            <div class="km-std-cap">
+              <span><b>标准全尺寸键盘</b></span><span>点击选择要录入的动作或按键</span>
+            </div>
+            <div id="standardKeyboard" class="keyboard"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-combos" class="tab">
+        <div class="card">
+          <div class="card-head">
+            <h2>组合键</h2>
+            <div class="row">
+              <span id="unsavedCombos" class="unsaved hidden">● 有未保存改动</span>
+              <button id="btnLoadCombos" class="ghost" disabled>从键盘读取</button>
+              <button id="btnSaveCombos" class="primary" disabled>写入并保存</button>
+              <button id="btnExportCombos" class="ghost" disabled>导出</button>
+              <button id="btnImportCombos" class="ghost" disabled>导入</button>
+              <span class="guide-tip">
+                <button id="btnComboGuide" class="icon-btn guide-btn" type="button" aria-label="组合键使用说明" aria-describedby="comboGuide"><span aria-hidden="true">?</span></button>
+                <div id="comboGuide" class="macro-guide guide-pop" data-guide="combos" role="tooltip"></div>
+              </span>
+            </div>
+          </div>
+          <div id="comboInlineTip" class="inline-tip hidden" role="status" aria-live="polite"></div>
+          <div id="comboUnsupported" class="banner hidden">当前固件未启用组合键功能，请先刷入支持组合键的固件。</div>
+          <div class="combo-picker">
+            <button id="btnComboPrev" class="ghost">◀ 上一组</button>
+            <label class="inline-field">当前组 <select id="comboSelect"></select></label>
+            <button id="btnComboNext" class="ghost">下一组 ▶</button>
+            <span id="comboSummary" class="hint"></span>
+          </div>
+          <div id="comboSingle" class="combo-single"></div>
+          <div class="picker-danger-zone">
+            <button id="btnResetCombos" class="danger" type="button" title="立即清空全部 16 组组合键并保存到键盘（需二次确认）" disabled>清空全部组合键</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>按键录入与选键</h2>
+            <div class="row">
+              <span class="hint">触发键与输出动作在标准键盘上以不同颜色高亮</span>
+              <span class="guide-tip">
+                <button id="btnComboPickerGuide" class="icon-btn guide-btn" type="button" aria-label="按键录入与选键使用说明" aria-describedby="comboPickerGuide"><span aria-hidden="true">?</span></button>
+                <div id="comboPickerGuide" class="macro-guide guide-pop" data-guide="comboPicker" role="tooltip"></div>
+              </span>
+            </div>
+          </div>
+          <div class="row" style="margin-bottom:10px">
+            <span id="comboPickHint" class="hint"></span>
+          </div>
+          <div id="comboStandardKeyboard" class="keyboard"></div>
+          <div class="kb-caption">
+            <span><i class="legend-dot trigger"></i>触发键 <i class="legend-dot output"></i>输出动作，也可直接按真实键盘录入</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-macros" class="tab">
+        <div class="card">
+          <div class="card-head">
+            <h2>宏录制</h2>
+            <div class="row">
+              <span id="unsavedMacros" class="unsaved hidden">● 有未保存改动</span>
+              <button id="btnLoadMacros" class="ghost" disabled>从键盘读取</button>
+              <button id="btnSaveMacros" class="primary" disabled>写入并保存</button>
+              <button id="btnExportMacros" class="ghost" disabled>导出</button>
+              <button id="btnImportMacros" class="ghost" disabled>导入</button>
+              <span class="guide-tip">
+                <button id="btnMacroGuide" class="icon-btn guide-btn" type="button" aria-label="宏录制使用说明" aria-describedby="macroGuide"><span aria-hidden="true">?</span></button>
+                <div id="macroGuide" class="macro-guide guide-pop" data-guide="macros" role="tooltip"></div>
+              </span>
+            </div>
+          </div>
+          <div id="macroInlineTip" class="inline-tip hidden" role="status" aria-live="polite"></div>
+          <div id="macroUnsupported" class="banner hidden">当前固件未启用宏存储，无法保存宏。</div>
+          <div class="combo-picker macro-picker">
+            <button id="btnMacroPrev" class="ghost" type="button">◀ 上一组</button>
+            <label class="inline-field">当前宏 <select id="macroSelect" aria-label="选择要编辑的宏"></select></label>
+            <button id="btnMacroNext" class="ghost" type="button">下一组 ▶</button>
+            <span id="macroSummary" class="hint"></span>
+            <div class="macro-picker-actions">
+              <button id="btnAddMacro" class="ghost" type="button">+ 添加一组宏</button>
+            </div>
+          </div>
+          <div id="macroList" class="macro-list"></div>
+          <div class="macro-usage-row">
+            <span id="macroUsage" class="hint"></span>
+            <span class="hint">提示：空组也占一个宏位置；「清空本组」保留宏号只清内容，「删除」确认后移除整组并让后续宏前移（修改后可按 Ctrl+S 保存）</span>
+          </div>
+          <div class="picker-danger-zone">
+            <button id="btnResetMacros" class="danger" type="button" title="立即清空键盘上全部宏并保存到键盘（需二次确认）" disabled>清空全部宏</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-settings" class="tab">
+        <div class="card">
+          <div class="card-head">
+            <h2>系统设置</h2>
+            <div class="row">
+              <span id="unsavedSettings" class="unsaved hidden">● 有未保存改动</span>
+              <button id="btnLoadConfig" class="ghost" disabled>从键盘读取</button>
+              <button id="btnSaveConfig" class="primary" disabled>写入并保存</button>
+              <button id="btnExportSettings" class="ghost" disabled>导出</button>
+              <button id="btnImportSettings" class="ghost" disabled>导入</button>
+              <span class="guide-tip">
+                <button id="btnSettingsGuide" class="icon-btn guide-btn" type="button" aria-label="系统设置使用说明" aria-describedby="settingsGuide"><span aria-hidden="true">?</span></button>
+                <div id="settingsGuide" class="macro-guide guide-pop" data-guide="settings" role="tooltip"></div>
+              </span>
+            </div>
+          </div>
+          <div id="settingsInlineTip" class="inline-tip hidden" role="status" aria-live="polite"></div>
+          <div id="additionSettings" class="form-grid"></div>
+        </div>
+      </section>
+
+      <section id="tab-control" class="tab">
+        <div class="card ctrl-status-card">
+          <div class="card-head">
+            <h2>运行状态</h2>
+            <div class="row">
+              <span id="ctrlSyncState" class="ctrl-sync">连接键盘后自动同步</span>
+              <span class="guide-tip">
+                <button id="btnControlGuide" class="icon-btn guide-btn" type="button" aria-label="键盘控制使用说明" aria-describedby="controlGuide"><span aria-hidden="true">?</span></button>
+                <div id="controlGuide" class="macro-guide guide-pop" data-guide="control" role="tooltip"></div>
+              </span>
+            </div>
+          </div>
+          <div id="ctrlStatus" class="ctrl-status-grid">
+            <div class="ctrl-status-empty">连接键盘后自动同步设备状态</div>
+          </div>
+        </div>
+
+        <div id="cardWireless" class="card hidden">
+          <div class="card-head">
+            <h2>无线信息</h2>
+            <div class="row">
+              <button id="btnWirelessRefresh" class="ghost" type="button" disabled title="重新读取键盘当前的无线配对与连接信息">刷新</button>
+              <button id="btnWirelessReset" class="danger" type="button" disabled title="清除键盘在 2.4G 接收模式下保存的配对数据">重置接收配对</button>
+              <span class="guide-tip">
+                <button id="btnWirelessInfoGuide" class="icon-btn guide-btn" type="button" aria-label="无线信息使用说明" aria-describedby="wirelessInfoGuide"><span aria-hidden="true">?</span></button>
+                <div id="wirelessInfoGuide" class="macro-guide guide-pop" data-guide="wirelessInfo" role="tooltip"></div>
+              </span>
+            </div>
+          </div>
+          <p class="hint">键盘在 2.4G 接收模式下的绑定与连接状态</p>
+          <div id="wirelessInfo" class="kv-grid">
+            <div class="ctrl-status-empty" style="grid-column:1/-1">进入本页后自动读取无线信息</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>系统控制</h2>
+            <span class="guide-tip">
+              <button id="btnSystemControlGuide" class="icon-btn guide-btn" type="button" aria-label="系统控制使用说明" aria-describedby="systemControlGuide"><span aria-hidden="true">?</span></button>
+              <div id="systemControlGuide" class="macro-guide guide-pop" data-guide="systemControl" role="tooltip"></div>
+            </span>
+          </div>
+          <div class="ctrl-actions">
+            <button class="ghost" data-action="ctrlSystemOff" disabled title="使键盘关机">键盘关机</button>
+            <button class="ghost" data-action="ctrlSleep" disabled title="使键盘睡眠">键盘睡眠</button>
+            <button class="ghost" data-action="ctrlWakeBtn" disabled title="切换是否需要唤醒按钮">唤醒按钮</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>配置重置</h2>
+            <div class="row">
+              <span class="hint">确认后立即生效并保存到键盘，不可撤销</span>
+              <span class="guide-tip">
+                <button id="btnConfigResetGuide" class="icon-btn guide-btn" type="button" aria-label="配置重置使用说明" aria-describedby="configResetGuide"><span aria-hidden="true">?</span></button>
+                <div id="configResetGuide" class="macro-guide guide-pop" data-guide="configReset" role="tooltip"></div>
+              </span>
+            </div>
+          </div>
+          <div class="ctrl-actions">
+            <button class="ghost danger-soft" data-action="ctrlResetKeymap" data-reset-btn disabled title="将全部 8 层恢复为固件默认键位并立即保存（同键位页「恢复出厂键位」）">恢复出厂键位</button>
+            <button class="ghost danger-soft" data-action="ctrlResetCombos" data-reset-btn disabled title="清空全部 16 组组合键并立即保存（同组合键页「清空全部组合键」）">清空全部组合键</button>
+            <button class="ghost danger-soft" data-action="ctrlResetMacros" data-reset-btn disabled title="清空键盘上全部宏并立即保存（同宏录制页「清空全部宏」）">清空全部宏</button>
+            <button class="danger danger-strong" data-action="ctrlReset" data-reset-btn disabled title="一次完成以上三项重置；不影响蓝牙 / 2.4G 配对、灯光和系统参数">重置键盘</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>模式控制</h2>
+            <span class="guide-tip">
+              <button id="btnModeControlGuide" class="icon-btn guide-btn" type="button" aria-label="模式控制使用说明" aria-describedby="modeControlGuide"><span aria-hidden="true">?</span></button>
+              <div id="modeControlGuide" class="macro-guide guide-pop" data-guide="modeControl" role="tooltip"></div>
+            </span>
+          </div>
+          <div class="ctrl-actions">
+            <button data-action="ctrlSwitchUsb" disabled title="切换 USB 连接">USB 模式</button>
+            <button data-action="ctrlSwitchBle" disabled title="切换到蓝牙模式">蓝牙模式</button>
+            <button data-action="ctrlSwitchEsb" disabled title="切换到 2.4G 模式">2.4G 模式</button>
+            <button data-action="ctrlEsbTx" disabled title="切换 2.4G 发送模式（键盘）">2.4G 发送</button>
+            <button data-action="ctrlEsbRx" disabled title="切换 2.4G 接收模式（接收器）">2.4G 接收</button>
+            <button data-action="ctrlReadv" disabled title="蓝牙广播或 2.4G 配对">广播配对</button>
+            <button data-action="ctrlRebond" disabled title="解除蓝牙或 2.4G 配对">解除配对</button>
+            <button data-action="ctrlBt1" disabled title="切换通道一">通道一</button>
+            <button data-action="ctrlBt2" disabled title="切换通道二">通道二</button>
+            <button data-action="ctrlBt3" disabled title="切换通道三">通道三</button>
+          </div>
+        </div>
+
+        <div id="cardLightControl" class="card hidden">
+          <div class="card-head">
+            <h2>灯光控制</h2>
+            <span class="guide-tip">
+              <button id="btnLightControlGuide" class="icon-btn guide-btn" type="button" aria-label="灯光控制使用说明" aria-describedby="lightControlGuide"><span aria-hidden="true">?</span></button>
+              <div id="lightControlGuide" class="macro-guide guide-pop" data-guide="lightControl" role="tooltip"></div>
+            </span>
+          </div>
+          <div class="ctrl-actions">
+            <button data-action="ctrlIndicator" disabled title="开关指示灯">指示灯</button>
+            <button data-action="ctrlRgbToggle" disabled title="RGB 灯光开关">灯光开关</button>
+            <button data-action="ctrlRgbModeInc" disabled title="RGB 灯光模式 +">模式 +</button>
+            <button data-action="ctrlRgbModeDec" disabled title="RGB 灯光模式 -">模式 -</button>
+            <button data-action="ctrlRgbHueInc" disabled title="RGB 灯光色相 +">色相 +</button>
+            <button data-action="ctrlRgbHueDec" disabled title="RGB 灯光色相 -">色相 -</button>
+            <button data-action="ctrlRgbSatInc" disabled title="RGB 灯光饱和度 +">饱和度 +</button>
+            <button data-action="ctrlRgbSatDec" disabled title="RGB 灯光饱和度 -">饱和度 -</button>
+            <button data-action="ctrlRgbValInc" disabled title="RGB 灯光亮度 +">亮度 +</button>
+            <button data-action="ctrlRgbValDec" disabled title="RGB 灯光亮度 -">亮度 -</button>
+            <button data-action="ctrlRgbSpeedInc" disabled title="RGB 灯光速度 +">速度 +</button>
+            <button data-action="ctrlRgbSpeedDec" disabled title="RGB 灯光速度 -">速度 -</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>默认层设置</h2>
+            <span class="guide-tip">
+              <button id="btnDefaultLayerGuide" class="icon-btn guide-btn" type="button" aria-label="默认层设置使用说明" aria-describedby="defaultLayerGuide"><span aria-hidden="true">?</span></button>
+              <div id="defaultLayerGuide" class="macro-guide guide-pop" data-guide="defaultLayer" role="tooltip"></div>
+            </span>
+          </div>
+          <div class="ctrl-actions ctrl-layer-btns">
+            <button data-action="ctrlLayer1" disabled title="设置层 1 为默认层">默认层 1</button>
+            <button data-action="ctrlLayer2" disabled title="设置层 2 为默认层">默认层 2</button>
+            <button data-action="ctrlLayer3" disabled title="设置层 3 为默认层">默认层 3</button>
+            <button data-action="ctrlLayer4" disabled title="设置层 4 为默认层">默认层 4</button>
+            <button data-action="ctrlLayer5" disabled title="设置层 5 为默认层">默认层 5</button>
+            <button data-action="ctrlLayer6" disabled title="设置层 6 为默认层">默认层 6</button>
+            <button data-action="ctrlLayer7" disabled title="设置层 7 为默认层">默认层 7</button>
+            <button data-action="ctrlLayer8" disabled title="设置层 8 为默认层">默认层 8</button>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="tab-receiver" class="tab">
+        <div id="cardReceiver" class="card hidden">
+          <div class="card-head">
+            <h2>2.4G 接收器</h2>
+            <div class="row">
+              <span id="receiverSyncState" class="ctrl-sync">连接接收器后自动同步</span>
+              <span class="guide-tip">
+                <button id="btnReceiverGuide" class="icon-btn guide-btn" type="button" aria-label="接收器使用说明" aria-describedby="receiverGuide"><span aria-hidden="true">?</span></button>
+                <div id="receiverGuide" class="macro-guide guide-pop" data-guide="receiver" role="tooltip"></div>
+              </span>
+            </div>
+          </div>
+          <div id="receiverDapWarn" class="receiver-dap-warn hidden"></div>
+          <div id="receiverInfo" class="kv-grid"></div>
+          <div class="row receiver-btn-row">
+            <button id="btnReceiverRefresh" class="ghost" type="button" disabled title="重新读取接收器信息与运行状态">刷新信息</button>
+            <button id="btnReceiverDap" class="ghost" type="button" disabled title="开启烧录接口，可在烧录页给接收器更新固件">开启调试接口</button>
+            <button id="btnReceiverReset" class="danger" type="button" disabled title="清空接收器保存的全部键盘配对数据">重置接收器</button>
+            <button id="btnReceiverIsp" class="danger danger-strong" type="button" disabled title="让接收器进入 USB 升级模式（用于升级 CH552 USB 芯片，需专用工具恢复）">进入 USB 升级模式</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-flash" class="tab">
+        <div class="card">
+          <div class="card-head flash-head">
+            <div class="flash-head-left">
+              <h2>烧录固件</h2>
+              <span class="flash-head-sub">通过 USB 数据线烧录</span>
+              <span id="flashReady" class="flash-ready">烧录接口未就绪</span>
+              <span id="flashTargetBadge" class="flash-target-badge hidden"></span>
+            </div>
+            <div class="row flash-head-right">
+              <label class="flash-switch" title="跳过芯片识别与校验，仅在设备无法识别时使用">
+                <span>强制烧录</span>
+                <input id="flashForce" type="checkbox">
+                <span class="flash-switch-track"><span class="flash-switch-thumb"></span></span>
+              </label>
+              <span class="guide-tip">
+                <button id="btnFlashGuide" class="icon-btn guide-btn" type="button" aria-label="烧录固件使用说明" aria-describedby="flashGuide"><span aria-hidden="true">?</span></button>
+                <div id="flashGuide" class="macro-guide guide-pop" data-guide="flash" role="tooltip"></div>
+              </span>
+            </div>
+          </div>
+
+          <div id="flashForcePanel" class="flash-force-panel hidden">
+            <div class="flash-force-desc">跳过芯片识别与校验，直接向所选烧录接口写入固件；仅在设备无法识别时使用</div>
+            <div class="flash-force-row">
+              <label class="flash-force-field">目标芯片
+                <select id="flashChipSelect">
+                  <option value="0x0032" selected>nRF52832 · 512 KB</option>
+                  <option value="0x0010">nRF52810 · 192 KB</option>
+                  <option value="0x0011">nRF52811 · 192 KB</option>
+                  <option value="0x0040">nRF52840 · 1024 KB</option>
+                </select>
+              </label>
+              <label class="flash-force-field">目标接口
+                <select id="flashDapSelect" aria-label="选择目标烧录接口"></select>
+              </label>
+              <button id="btnFlashConnectDap" class="ghost">选择烧录接口</button>
+            </div>
+          </div>
+          <div id="flashDapWarn" class="flash-dap-warn hidden"></div>
+          <div id="flashBridgeBanner" class="flash-bridge-banner hidden" role="status">
+            <strong class="flash-bridge-banner-title">桥接模式：本次烧录的是 2.4G 接收器固件，不是键盘固件</strong>
+            <div id="flashBridgeDapHint" class="flash-bridge-dap-hint hidden"></div>
+          </div>
+
+          <div class="flash-grid">
+            <div class="flash-panel">
+              <div class="flash-src-head">
+                <div class="flash-src-tabs" role="tablist" aria-label="固件来源">
+                  <button type="button" id="flashSrcTabOnline" class="active" role="tab" aria-selected="true">在线固件<span id="flashSrcDotOnline" class="flash-src-dot hidden" title="当前载入固件的来源"></span></button>
+                  <button type="button" id="flashSrcTabLocal" role="tab" aria-selected="false">本地 .hex 文件<span id="flashSrcDotLocal" class="flash-src-dot hidden" title="当前载入固件的来源"></span></button>
+                </div>
+                <div class="flash-src-right">
+                  <span id="flashSrcNote" class="flash-src-note">来源：稳定版固件</span>
+                </div>
+              </div>
+
+              <div id="flashOnlinePane">
+                <div class="online-fw-bar">
+                  <select id="flashOnlineSelect" aria-label="在线固件选择">
+                    <option value="__auto__">进入本页后加载在线固件列表…</option>
+                  </select>
+                  <button type="button" id="btnFlashOnlineRefresh" class="flash-icon-btn" title="刷新在线固件列表" aria-label="刷新在线固件列表">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
+                  </button>
+                  <label class="flash-switch" id="onlineBetaToggleLabel" title="开启后使用测试版固件（仅供测试）；关闭则使用稳定版固件">
+                    <input type="checkbox" id="onlineBetaToggle">
+                    <span class="flash-switch-track"><span class="flash-switch-thumb"></span></span>
+                    <span>测试版</span>
+                  </label>
+                </div>
+                <div id="flashBetaWarn" class="flash-dap-warn online-beta-warn hidden">测试版固件仅供测试，可能包含未经验证的改动，请谨慎烧录。</div>
+                <div id="flashOnlineStatus" class="online-fw-status">连接键盘不会自动下载固件，匹配后需手动点击「下载并载入」。</div>
+                <div id="flashOnlineManualBar" class="online-fw-manual hidden">
+                  <div id="flashOnlineManualText" class="online-fw-manual-text"></div>
+                  <div class="online-fw-manual-foot">
+                    <span class="online-fw-manual-hint">仅下载载入，不会自动开始烧录</span>
+                    <button type="button" id="btnFlashOnlineLoad" class="ghost btn-sm" disabled>下载并载入</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="flashLocalPane" class="hidden">
+                <div id="flashDropzone" class="flash-dropzone" role="button" tabindex="0" aria-label="选择或拖入本地 .hex 固件文件">
+                  <div class="flash-dropzone-title">点击选择或拖入 .hex 固件文件</div>
+                  <div class="flash-dropzone-sub">支持 Intel HEX（.hex / .txt），仅在浏览器内解析</div>
+                </div>
+                <input id="flashFile" type="file" accept=".hex,.txt" class="sr-only" tabindex="-1" aria-hidden="true">
+              </div>
+
+              <div id="flashLoadedSummary" class="flash-loaded-summary hidden">
+                <div class="flash-loaded-top">
+                  <span id="flashLoadedTitle" class="flash-loaded-title"></span>
+                  <span id="flashLoadedMeta" class="flash-loaded-meta"></span>
+                </div>
+                <details class="flash-tech-details">
+                  <summary>固件地址与存储详情</summary>
+                  <div id="flashFileInfo" class="flash-file-info"></div>
+                </details>
+              </div>
+            </div>
+            <div class="flash-panel">
+              <div class="flash-subtitle">目标芯片与连接</div>
+              <div id="flashChipHeadline" class="flash-chip-headline">未读取到芯片</div>
+              <div id="flashChipInfo" class="ctrl-status-items"></div>
+              <details class="flash-tech-details">
+                <summary>芯片与连接详情</summary>
+                <div id="flashChipTech" class="flash-tech-body"></div>
+              </details>
+            </div>
+          </div>
+
+          <div class="flash-option-row">
+            <label class="flash-option" title="先整片擦除存储空间与芯片配置区，再烧录固件"><input id="flashEraseAll" type="checkbox"> 整片擦除后再烧录（含芯片配置区）</label>
+          </div>
+
+          <div id="flashCheck" class="flash-check">请先通过 USB 数据线连接键盘或接收器。</div>
+
+          <div id="flashSafeNote" class="flash-safe-note">烧录中请勿拔插 USB 线、刷新或关闭页面，页面将锁定至烧录完成</div>
+
+          <div class="flash-actions">
+            <div class="flash-actions-left">
+              <span id="btnFlashDetectWrap"><button id="btnFlashDetect" class="ghost" type="button" disabled>识别芯片型号</button></span>
+            </div>
+            <div class="flash-actions-right">
+              <button id="btnFlashStart" class="primary" disabled>开始烧录</button>
+            </div>
+          </div>
+
+          <div id="flashProgressWrap" class="flash-progress-wrap hidden">
+            <div class="flash-progress"><div id="flashProgressBar"></div></div>
+            <span id="flashProgressText"></span>
+          </div>
+          <details id="flashLogDetails" class="flash-log-details">
+            <summary>烧录日志（烧录时自动展开）</summary>
+            <pre id="flashLog" class="flash-log"></pre>
+          </details>
+        </div>
+      </section>
+
+      <section id="tab-keytest" class="tab">
+        <div class="card kt-card">
+          <div class="card-head">
+            <h2>键盘测试</h2>
+            <div class="row">
+              <button id="btnKtSound" class="kt-switch" type="button" title="开启或关闭按键声音" aria-pressed="true">
+                <span class="flash-switch">
+                  <span class="flash-switch-track"><span class="flash-switch-thumb"></span></span>
+                  <span class="kt-switch-label">声音</span>
+                  <span class="flash-switch-state">开</span>
+                </span>
+              </button>
+              <button id="btnKtReset" class="ghost" type="button" title="清空测试记录与按键状态">清空记录</button>
+              <span class="guide-tip">
+                <button id="btnKtGuide" class="icon-btn guide-btn" type="button" aria-label="键盘测试使用说明" aria-describedby="ktGuide"><span aria-hidden="true">?</span></button>
+                <div id="ktGuide" class="macro-guide guide-pop" data-guide="keytest" role="tooltip"></div>
+              </span>
+            </div>
+          </div>
+          <div class="kt-meta">
+            <div class="kt-legend">
+              <span><i class="kt-dot kt-dot-tested"></i>已测试</span>
+              <span><i class="kt-dot kt-dot-pressed"></i>按住中</span>
+              <span><i class="kt-dot kt-dot-untested"></i>未测试</span>
+            </div>
+            <div class="kt-stats">
+              <span>已测试 <b id="ktTestedCount">0</b> / <b id="ktTotalCount">104</b></span>
+              <span>每分钟触发次数 <b id="ktApm">0</b></span>
+            </div>
+          </div>
+          <div id="ktKeyboard" class="kt-keyboard-wrap"></div>
+          <div class="kt-bottom">
+            <div class="kt-apm-box">
+              <div class="kt-box-title">触发频率趋势</div>
+              <div id="ktApmGrid" class="kt-apm-grid" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="kt-apm-axis" aria-hidden="true">次/分钟</span>
+              <canvas id="ktApmChart" class="kt-apm-chart"></canvas>
+              <div id="ktApmEmpty" class="kt-empty">开始按键后显示触发频率</div>
+            </div>
+            <div class="kt-log-box">
+              <div class="kt-box-title">按键记录</div>
+              <div id="ktLog" class="kt-log-list"></div>
+              <div id="ktLogEmpty" class="kt-empty">暂无按键记录</div>
+            </div>
+          </div>
+          <p class="kt-note">部分系统快捷键和 Menu 键受浏览器限制无法检测。</p>
+        </div>
+      </section>
+
+      <section id="tab-help" class="tab">
+        <nav id="helpToc" class="help-toc" aria-label="章节跳转"></nav>
+        <div id="helpContent">
+          <div class="card">
+            <div class="card-head">
+              <h2>快速上手</h2>
+            </div>
+            <div class="help-slot" data-group="quickstart"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>日常配置</h2>
+            </div>
+            <div class="help-slot" data-group="daily"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>烧录与备份</h2>
+            </div>
+            <div class="help-slot" data-group="flashbackup"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>常见问题</h2>
+            </div>
+            <div class="help-slot" data-group="faq"></div>
+          </div>
+        </div>
+        <button type="button" id="helpBackTop" class="help-back-top hidden" title="返回顶部" aria-label="返回顶部">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          <span>返回顶部</span>
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

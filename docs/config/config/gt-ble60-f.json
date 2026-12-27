@@ -1,0 +1,521 @@
+{
+    "Name": "GT-BLE60",
+    "Vendor": {
+        "Name": "Glab",
+        "Url": "https://glab.online"
+    },
+    "VID": 17254,
+    "PID": 795,
+    "Row": 5,
+    "Col": 14,
+    "Revision": [
+        "Rev.F",
+        "Rev.G",
+        "Rev.H"
+    ],
+    "Layout": {
+        "conds": [
+            {
+                "id": "rot",
+                "desc": {
+                    "zh": "编码器",
+                    "en": "Encoder"
+                },
+                "cond": [
+                    {
+                        "zh": "按键",
+                        "en": "Key"
+                    },
+                    {
+                        "zh": "编码器",
+                        "en": "Encoder"
+                    }
+                ],
+                "value": 0
+            }
+        ],
+        "rows": [
+            {
+                "keys": [
+                    {
+                        "w": 2,
+                        "col": 3,
+                        "row": 4,
+                        "cond": {
+                            "id": "rot",
+                            "value": 1
+                        }
+                    },
+                    {
+                        "w": 2,
+                        "col": 4,
+                        "row": 4,
+                        "cond": {
+                            "id": "rot",
+                            "value": 1
+                        }
+                    }
+                ]
+            },
+            {
+                "keys": [
+                    {
+                        "col": 0,
+                        "row": 0,
+                        "cond": {
+                            "id": "rot",
+                            "value": 0
+                        }
+                    },
+                    {
+                        "col": 13,
+                        "row": 4,
+                        "cond": {
+                            "id": "rot",
+                            "value": 1
+                        }
+                    },
+                    {
+                        "col": 1,
+                        "row": 0
+                    },
+                    {
+                        "col": 2,
+                        "row": 0
+                    },
+                    {
+                        "col": 3,
+                        "row": 0
+                    },
+                    {
+                        "col": 4,
+                        "row": 0
+                    },
+                    {
+                        "col": 5,
+                        "row": 0
+                    },
+                    {
+                        "col": 6,
+                        "row": 0
+                    },
+                    {
+                        "col": 7,
+                        "row": 0
+                    },
+                    {
+                        "col": 8,
+                        "row": 0
+                    },
+                    {
+                        "col": 9,
+                        "row": 0
+                    },
+                    {
+                        "col": 10,
+                        "row": 0
+                    },
+                    {
+                        "col": 11,
+                        "row": 0
+                    },
+                    {
+                        "col": 12,
+                        "row": 0
+                    },
+                    {
+                        "w": 2,
+                        "col": 12,
+                        "row": 4
+                    }
+                ]
+            },
+            {
+                "keys": [
+                    {
+                        "w": 1.5,
+                        "col": 0,
+                        "row": 1
+                    },
+                    {
+                        "col": 1,
+                        "row": 1
+                    },
+                    {
+                        "col": 2,
+                        "row": 1
+                    },
+                    {
+                        "col": 3,
+                        "row": 1
+                    },
+                    {
+                        "col": 4,
+                        "row": 1
+                    },
+                    {
+                        "col": 5,
+                        "row": 1
+                    },
+                    {
+                        "col": 6,
+                        "row": 1
+                    },
+                    {
+                        "col": 7,
+                        "row": 1
+                    },
+                    {
+                        "col": 8,
+                        "row": 1
+                    },
+                    {
+                        "col": 9,
+                        "row": 1
+                    },
+                    {
+                        "col": 10,
+                        "row": 1
+                    },
+                    {
+                        "col": 11,
+                        "row": 1
+                    },
+                    {
+                        "col": 12,
+                        "row": 1
+                    },
+                    {
+                        "w": 1.5,
+                        "col": 11,
+                        "row": 4
+                    }
+                ]
+            },
+            {
+                "keys": [
+                    {
+                        "w": 1.75,
+                        "col": 0,
+                        "row": 2
+                    },
+                    {
+                        "col": 1,
+                        "row": 2
+                    },
+                    {
+                        "col": 2,
+                        "row": 2
+                    },
+                    {
+                        "col": 3,
+                        "row": 2
+                    },
+                    {
+                        "col": 4,
+                        "row": 2
+                    },
+                    {
+                        "col": 5,
+                        "row": 2
+                    },
+                    {
+                        "col": 6,
+                        "row": 2
+                    },
+                    {
+                        "col": 7,
+                        "row": 2
+                    },
+                    {
+                        "col": 8,
+                        "row": 2
+                    },
+                    {
+                        "col": 9,
+                        "row": 2
+                    },
+                    {
+                        "col": 10,
+                        "row": 2
+                    },
+                    {
+                        "col": 11,
+                        "row": 2
+                    },
+                    {
+                        "w": 2.25,
+                        "col": 12,
+                        "row": 2
+                    }
+                ]
+            },
+            {
+                "keys": [
+                    {
+                        "w": 2.25,
+                        "col": 0,
+                        "row": 3
+                    },
+                    {
+                        "col": 2,
+                        "row": 3
+                    },
+                    {
+                        "col": 3,
+                        "row": 3
+                    },
+                    {
+                        "col": 4,
+                        "row": 3
+                    },
+                    {
+                        "col": 5,
+                        "row": 3
+                    },
+                    {
+                        "col": 6,
+                        "row": 3
+                    },
+                    {
+                        "col": 7,
+                        "row": 3
+                    },
+                    {
+                        "col": 8,
+                        "row": 3
+                    },
+                    {
+                        "col": 9,
+                        "row": 3
+                    },
+                    {
+                        "col": 10,
+                        "row": 3
+                    },
+                    {
+                        "col": 11,
+                        "row": 3
+                    },
+                    {
+                        "w": 2.75,
+                        "col": 12,
+                        "row": 3
+                    }
+                ]
+            },
+            {
+                "keys": [
+                    {
+                        "w": 1.25,
+                        "col": 0,
+                        "row": 4
+                    },
+                    {
+                        "w": 1.25,
+                        "col": 1,
+                        "row": 4
+                    },
+                    {
+                        "w": 1.25,
+                        "col": 2,
+                        "row": 4
+                    },
+                    {
+                        "w": 6.25,
+                        "col": 5,
+                        "row": 4
+                    },
+                    {
+                        "w": 1.25,
+                        "col": 7,
+                        "row": 4
+                    },
+                    {
+                        "w": 1.25,
+                        "col": 8,
+                        "row": 4
+                    },
+                    {
+                        "w": 1.25,
+                        "col": 9,
+                        "row": 4
+                    },
+                    {
+                        "w": 1.25,
+                        "col": 10,
+                        "row": 4
+                    }
+                ]
+            }
+        ]
+    },
+    "AdditionFns": [
+        {
+            "id": 18,
+            "opt": 0,
+            "desc": {
+                "upper": "关机",
+                "lower": "",
+                "remarks": "使键盘进入关机状态"
+            }
+        }, {
+            "id": 18,
+            "opt": 1,
+            "desc": {
+                "upper": "状态灯",
+                "lower": "开关",
+                "remarks": "启用/禁用指示灯功能"
+            }
+        }, {
+            "id": 18,
+            "opt": 2,
+            "desc": {
+                "upper": "启动按键",
+                "lower": "开关",
+                "remarks": "启用/禁用启动按键功能"
+            }
+        },
+        {
+            "id": 16,
+            "opt": 0,
+            "desc": {
+                "upper": "ESC",
+                "lower": "~",
+                "remarks": "普通：ESC，同时按下Shift：~"
+            }
+        },
+        {
+            "id": 16,
+            "opt": 1,
+            "desc": {
+                "upper": ">.",
+                "lower": "?",
+                "remarks": "普通：>. ，同时按下RShift：?"
+            }
+        },
+        {
+            "id": 16,
+            "opt": 2,
+            "desc": {
+                "upper": "Enter",
+                "lower": "”",
+                "remarks": "普通：Enter，同时按下RShift：”"
+            }
+        },
+        {
+            "id": 16,
+            "opt": 3,
+            "desc": {
+                "upper": "L",
+                "lower": ":",
+                "remarks": "普通：L，同时按下RShift是 ："
+            }
+        },
+        {
+            "id": 16,
+            "opt": 4,
+            "desc": {
+                "upper": "↑",
+                "lower": "?",
+                "remarks": "普通：↑ ，同时按下RShift：？"
+            }
+        },
+        {
+            "id": 16,
+            "opt": 5,
+            "desc": {
+                "upper": "Backspace",
+                "lower": "|",
+                "remarks": "普通：Backspace ，同时按下RShift：|"
+            }
+        },
+        {
+            "id": 1,
+            "opt": 8,
+            "desc": {
+                "upper": "BT",
+                "lower": "1",
+                "remarks": "蓝牙通道一"
+            }
+        },
+        {
+            "id": 1,
+            "opt": 9,
+            "desc": {
+                "upper": "BT",
+                "lower": "2",
+                "remarks": "蓝牙通道二"
+            }
+        },
+        {
+            "id": 1,
+            "opt": 10,
+            "desc": {
+                "upper": "BT",
+                "lower": "3",
+                "remarks": "蓝牙通道三"
+            }
+        },
+        {
+            "id": 1,
+            "opt": 11,
+            "desc": {
+                "upper": "无线",
+                "lower": "广播配对",
+                "remarks": "重新蓝牙广播/开启2.4G配对"
+            }
+        },
+        {
+            "id": 1,
+            "opt": 7,
+            "desc": {
+                "upper": "无线",
+                "lower": "解除配对",
+                "remarks": "解除蓝牙/2.4G无线配对"
+            }
+        },
+        {
+            "id": 19,
+            "opt": 2,
+            "desc": {
+                "upper": "切换",
+                "lower": "无线模式",
+                "remarks": "在2.4G/蓝牙模式之间进行切换"
+            }
+        },
+        {
+            "id": 19,
+            "opt": 0,
+            "desc": {
+                "upper": "2.4G",
+                "lower": "模式",
+                "remarks": "切换到2.4G无线模式"
+            }
+        },
+        {
+            "id": 19,
+            "opt": 1,
+            "desc": {
+                "upper": "蓝牙",
+                "lower": "模式",
+                "remarks": "切换到蓝牙无线模式"
+            }
+        }
+    ],
+    "AdditionSettings": [
+        {
+            "ID": 32,
+            "Length": 2,
+            "DefaultVal": 200,
+            "Name": "轻触时限",
+            "Desc": "区分轻触与长按的限定时长",
+            "Range": {
+                "MinVal": 100,
+                "MaxVal": 900,
+                "Unit": "毫秒"
+            }
+        }
+    ],
+    "Doc": "## GT-BLE60 Rev.F \n\n 此键盘是一个60%键盘,支持轴灯和旋转编码器"
+}

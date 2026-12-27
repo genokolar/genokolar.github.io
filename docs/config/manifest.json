@@ -1,0 +1,55 @@
+{
+  "id": "./",
+  "name": "Glab 键盘配置中心",
+  "short_name": "Glab 配置中心",
+  "description": "Glab 键盘与 2.4G 接收器的配置、按键测试与固件更新工具",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#1b4fd6",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "键位配置",
+      "short_name": "键位",
+      "url": "./#keymap"
+    },
+    {
+      "name": "烧录固件",
+      "short_name": "烧录",
+      "url": "./#flash"
+    },
+    {
+      "name": "键盘测试",
+      "short_name": "测试",
+      "url": "./#keytest"
+    }
+  ]
+}

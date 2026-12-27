@@ -15,10 +15,12 @@ hide:
 
 === "键盘主控固件"
 
-    - 2025.05.29更新:
+    - 2026.12.31更新:
 
-        - 优化2.4G接收器模式
-        - 优化指示灯功能
+        - 新增组合键功能，支持多键同时按下触发自定义动作
+        - 重构 USB 通讯机制，修复写配置超时与数据错乱
+        - 优化键位存储与读取，新刷入或清空配置后直接使用默认键位
+        - 建议配合 2026.12.31 及之后的 USB 固件使用
 
       [如何更新键盘主控固件?](../upgrade.md#更新键盘主控固件) 
 
@@ -28,9 +30,10 @@ hide:
 
 === "USB固件" 
 
-    - 2024.11.11更新：
-        - 支持免工具USB改键
-        - 建议配合2024年11月11日后键盘固件使用
+    - 2026.12.29更新：
+        - 重构 USB 通讯机制，修复写配置超时与数据错乱
+        - 提升在线改键稳定性，优化固件体积
+        - 建议配合 2026.12.29 及之后键盘主控固件使用
 
       [如何更新USB固件?](../upgrade.md#更新USB固件)
 
@@ -63,15 +66,20 @@ hide:
       <a href="https://down6.glab.online:5550/wch_nrf_burner_setup_1.2.3.0_x86.exe" class="button2">🌏32位官网下载（IPv6）</a>
       <a href="https://down6.glab.online:5550/wch_nrf_burner_setup_1.2.3.0_x64.exe" class="button2">🌏64位官网下载（IPv6）</a><br>
 
-=== "配置工具" 
+=== "配置工具"
 
-    - 配置工具本地服务端 版本：1.0.7.0
-    - 支持：Windows/Linux/Mac OS，支持离线使用
-    - 2024年10月07日后键盘固件已支持免工具在线配置
+    - 新版推荐使用 **[Glab 键盘配置中心](https://wiki.glab.online/config/)**（网页版，支持 WebHID 的浏览器打开即用，无需下载本地服务端）
+    - 支持 8 层键位、组合键、宏录制、系统设置、键盘控制、2.4G 接收器管理、USB 在线烧录与[键盘测试](https://wiki.glab.online/config/#keytest)
+    - **2024年11月11日及之后**固件支持 USB / 蓝牙免服务端 WebHID 配置，**2025年1月11日及之后**固件支持 2.4G 桥接配置
 
-      <a href="https://down.glab.online:5550/lkb-configurator" class="button2">🌍官方下载</a>
-      <a href="https://down6.glab.online:5550/lkb-configurator" class="button2">🌏官方下载（IPv6）</a>
-      <a href="https://github.com/Lotlab/lkb-configurator/releases" class="button2">🧱Github发布页</a>
+      <a href="https://wiki.glab.online/config/" class="button2">🌍打开 Glab 键盘配置中心</a>
+      <a href="https://wiki.glab.online/config/#keytest" class="button2">⌨️在线键盘测试</a>
+
+    - 以下为旧版本地服务端 1.0.7.0（仅供不支持 WebHID 的老固件或离线 USB 基础配置备用；支持 Windows/Linux/macOS）：
+
+      <a href="https://down.glab.online:5550/lkb-configurator" class="button2">🌍旧服务端下载</a>
+      <a href="https://down6.glab.online:5550/lkb-configurator" class="button2">🌏旧服务端（IPv6）</a>
+      <a href="https://github.com/Lotlab/lkb-configurator/releases" class="button2">🧱旧版Github发布页</a>
 
 ### 开源文件
 
