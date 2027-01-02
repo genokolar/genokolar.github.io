@@ -51,6 +51,9 @@ hide:
 
       [怎么升级2.4G无线功能](../keyboard/receiver.md#_2)
 
+      !!! tip "配置中心可在线刷写接收器"
+          也可用 Chrome / Edge 打开 [Glab 键盘配置中心](https://wiki.glab.online/config/)，连接接收器并在「接收器」页开启调试接口后，直接在「烧录固件」页的在线固件目录获取官方最新版 / 历史版接收器固件并烧录。
+
       <a href="https://down.glab.online:5550/receiver" class="button2">🌍官方下载</a>
       <a href="https://down6.glab.online:5550/receiver" class="button2">🌏官方下载（IPv6）</a>
 
