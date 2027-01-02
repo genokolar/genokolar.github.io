@@ -541,16 +541,26 @@ label { font-size: 13px; color: var(--muted); display: flex; flex-direction: col
 }
 input, select { font: inherit; padding: 6px 8px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--text); }
 input:not([type="checkbox"]):not([type="radio"]), select { height: 36px; }
-/* 系统设置：每行左说明右输入框，所有输入框在同一列严格对齐 */
+/* 系统设置：每行左侧名称/说明，右侧输入框与单项「读取 / 恢复默认」；有改动的项标出「已修改」 */
 .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 10px 0 16px; }
-.form-grid > label {
-  display: grid; grid-template-columns: 1fr 130px; grid-template-rows: auto auto;
-  align-items: center; column-gap: 16px; row-gap: 2px;
+.form-grid .setting-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
   padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg);
 }
-.form-grid .setting-name { grid-column: 1; grid-row: 1; font-size: 14px; font-weight: 600; color: var(--text); }
-.form-grid .setting-desc { grid-column: 1; grid-row: 2; }
-.form-grid > label input { grid-column: 2; grid-row: 1 / span 2; width: 100%; }
+.form-grid .setting-row.is-modified { border-left: 3px solid var(--warn-text); padding-left: 12px; }
+.form-grid .setting-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+.form-grid .setting-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.form-grid .setting-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.form-grid .setting-mod {
+  font-size: 11px; font-weight: 600; line-height: 1; padding: 3px 8px; border-radius: 999px;
+  color: var(--warn-text); background: var(--warn-bg); border: 1px solid var(--warn-border); white-space: nowrap;
+}
+.form-grid .setting-default { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.form-grid .setting-desc { font-size: 13px; color: var(--muted); font-weight: 400; }
+.form-grid .setting-ctrl { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.form-grid .setting-ctrl input { width: 104px; height: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+.form-grid .setting-row.is-modified .setting-ctrl input { border-color: var(--warn-border); }
+.form-grid .setting-ctrl button { height: 34px; min-height: 34px; padding: 0 10px; font-size: 13px; white-space: nowrap; }
 /* Vial 风格键盘视图：按真实 u 宽定位 */
 .keyboard { width: 100%; }
 /* 键位页 A2 工作台：仅放宽 max-width 以容纳双列+全宽标准键盘，
@@ -1658,8 +1668,10 @@ button.dselect-item:disabled { opacity: 1; cursor: not-allowed; color: var(--dis
   .card-head .row .guide-tip { margin-left: auto; }
   .unsaved { font-size: 12px; padding: 2px 8px; }
   .kv-grid, .ctrl-status-grid { grid-template-columns: 1fr; }
-  .form-grid > label { grid-template-columns: 1fr 100px; column-gap: 10px; padding: 8px 10px; }
-  .form-grid > label input { min-width: 0; }
+  .form-grid .setting-row { flex-wrap: wrap; row-gap: 8px; padding: 8px 10px; }
+  .form-grid .setting-row.is-modified { padding-left: 8px; }
+  .form-grid .setting-ctrl { width: 100%; }
+  .form-grid .setting-ctrl input { flex: 1 1 auto; width: auto; min-width: 0; }
   .guide-pop {
     position: fixed; left: 10px; right: 10px; top: 50%; width: auto;
     max-height: 70vh; transform: translateY(-50%);
