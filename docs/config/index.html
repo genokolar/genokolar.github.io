@@ -157,6 +157,7 @@
 
   <div class="layout">
     <nav class="sidebar" aria-label="主导航">
+      <div id="navActiveBar" class="nav-active-bar" aria-hidden="true"></div>
       <button id="btnSidebarToggle" class="nav-collapse" type="button" title="收起侧边栏" aria-label="收起侧边栏" aria-expanded="true">
         <svg class="nav-collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-6 6 6 6"/><path d="M18 6l-6 6 6 6"/></svg>
       </button>
@@ -202,9 +203,9 @@
       </button>
       <div class="nav-foot">
         <p>需使用支持 WebHID 的浏览器（Chrome / Edge）。</p>
-        <!-- WebHID 版本 1.1.8.9 · 最后修改 2027-01-02；每次改动末位 +1，大改第 3 段 +1 且末位归 0 -->
+        <!-- WebHID 版本 1.1.8.10 · 最后修改 2027-01-02；每次改动末位 +1，大改第 3 段 +1 且末位归 0 -->
         <div class="nav-copyright">
-          <div class="nav-copyright-line"><span class="nav-copyright-brand" tabindex="0" data-tip="WebHID 版本 1.1.8.9 · 最后修改 2027-01-02">键圈欢乐多</span> - 蜀ICP备19008711号</div>
+          <div class="nav-copyright-line"><span class="nav-copyright-brand" tabindex="0" data-tip="WebHID 版本 1.1.8.10 · 最后修改 2027-01-02">键圈欢乐多</span> - 蜀ICP备19008711号</div>
           <div class="nav-copyright-line">© 2025-2029 Glab.online</div>
         </div>
       </div>
@@ -212,7 +213,7 @@
 
     <main>
       <section id="tab-device" class="tab active">
-        <div class="card">
+        <div id="deviceInfoCard" class="card">
           <div class="card-head">
             <h2>设备信息</h2>
             <span class="guide-tip">
@@ -352,7 +353,7 @@
           <div class="card-head">
             <h2>按键录入与选键</h2>
             <div class="row">
-              <span class="hint">触发键与输出动作在标准键盘上以不同颜色高亮</span>
+              <span class="hint">触发键在实际矩阵、输出动作在标准键盘上以不同颜色高亮</span>
               <span class="guide-tip">
                 <button id="btnComboPickerGuide" class="icon-btn guide-btn" type="button" aria-label="按键录入与选键使用说明" aria-describedby="comboPickerGuide"><span aria-hidden="true">?</span></button>
                 <div id="comboPickerGuide" class="macro-guide guide-pop" data-guide="comboPicker" role="tooltip"></div>
@@ -362,7 +363,11 @@
           <div class="row" style="margin-bottom:10px">
             <span id="comboPickHint" class="hint"></span>
           </div>
-          <div id="comboStandardKeyboard" class="keyboard"></div>
+          <div id="comboKeyboardStage" class="combo-kb-stage" data-mode="trigger">
+            <div id="comboMatrixKeyboard" class="combo-kb-layer combo-kb-matrix keyboard"></div>
+            <div id="comboStandardKeyboard" class="combo-kb-layer combo-kb-std keyboard"></div>
+            <div class="combo-kb-sweep" aria-hidden="true"></div>
+          </div>
           <div class="kb-caption">
             <span><i class="legend-dot trigger"></i>触发键 <i class="legend-dot output"></i>输出动作，也可直接按真实键盘录入</span>
           </div>
